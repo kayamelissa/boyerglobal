@@ -30,6 +30,9 @@ Boyer Global provides general information in Turkish on US visa processes and ad
 - [Ana sayfa](https://boyerglobal.com/): hizmetler, süreç ve iletişim
 - [Vize kategorileri hakkında genel bilgiler](https://boyerglobal.com/#visas): E-2, E-1, L-1, EB-5, H-1B, O-1, EB-1A, EB-2 NIW, EB-2/EB-3, I-130, I-485, K-1, I-751, N-400, B-1/B-2, F-1, J-1, ESTA
 - [E-2 yatırımcı vizesi rehberi](https://boyerglobal.com/e2-vizesi.html): Türk vatandaşları için şartlar, yatırım tutarı, 60 aya kadar geçerlilik, aile, başvuru adımları, evrak listesi, SSS
+- [EB-5 yatırımcı yeşil kartı rehberi](https://boyerglobal.com/eb5-vizesi.html): güncel asgari yatırım (1.050.000 $ / TEA 800.000 $), 1 Ocak 2027 enflasyon güncellemesi, bölgesel merkez, şartlı yeşil kart, E-2 ile farkı
+- [L-1 şirket içi transfer vizesi rehberi](https://boyerglobal.com/l1-vizesi.html): L-1A ve L-1B farkı, 1 yıl çalışma şartı, yeni ofis L-1, süreler, L-2 eş çalışma izni
+- [Amerika'da şirket kurmak rehberi](https://boyerglobal.com/amerikada-sirket-kurmak.html): adımlar, LLC ve Corporation farkı, EIN, maliyet, şirket sahipliği ile vize ilişkisi
 - [E-2 ve EB-5 genel karşılaştırması](https://boyerglobal.com/#e2)
 - [Süreç](https://boyerglobal.com/#process): ilk iletişim, hizmet planlaması, idari destek
 - [İdari destek hizmetleri](https://boyerglobal.com/#support)
@@ -45,4 +48,4 @@ Boyer Global provides general information in Turkish on US visa processes and ad
 - EB-5, koşullar sağlandığında şartlı daimi ikamet ile başlayabilen bir yatırımcı göçmenlik kategorisidir.
 - Bu sitedeki içerikler genel niteliktedir ve kişiye özel hukuki görüş değildir. Güncel resmi bilgi için: https://travel.state.gov/content/travel/en/us-visas.html ve https://www.uscis.gov/
 
-Son güncelleme: 2026-11-23
+Son güncelleme: 2026-12-09

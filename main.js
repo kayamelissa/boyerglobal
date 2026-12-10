@@ -324,6 +324,7 @@
             if (!r.ok) throw new Error(r.status);
             say(T(first + ', talebiniz alındı. İş günlerinde 24 saat içinde Türkçe dönüş yapacağız.',
                   first + ', your request has been received. We will reply in Turkish within 24 hours on business days.'));
+            if (window.bgTrack) window.bgTrack('form');
             f.reset();
           })
           .catch(function () {

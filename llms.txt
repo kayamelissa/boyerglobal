@@ -31,11 +31,12 @@ Boyer Global provides general information in Turkish on US visa processes and ad
 - [Vize kategorileri hakkında genel bilgiler](https://boyerglobal.com/#visas): E-2, E-1, L-1, EB-5, H-1B, O-1, EB-1A, EB-2 NIW, EB-2/EB-3, I-130, I-485, K-1, I-751, N-400, B-1/B-2, F-1, J-1, ESTA
 - [E-2 yatırımcı vizesi rehberi](https://boyerglobal.com/e2-vizesi.html): Türk vatandaşları için şartlar, yatırım tutarı, 60 aya kadar geçerlilik, aile, başvuru adımları, evrak listesi, SSS
 - [EB-5 yatırımcı yeşil kartı rehberi](https://boyerglobal.com/eb5-vizesi.html): güncel asgari yatırım (1.050.000 $ / TEA 800.000 $), 1 Ocak 2027 enflasyon güncellemesi, bölgesel merkez, şartlı yeşil kart, E-2 ile farkı
-- [L-1 şirket içi transfer vizesi rehberi](https://boyerglobal.com/l1-vizesi.html): L-1A ve L-1B farkı, 1 yıl çalışma şartı, yeni ofis L-1, süreler, L-2 eş çalışma izni
+- [L-1 şirket içi transfer vizesi rehberi](https://boyerglobal.com/l1-vizesi.html): kimler başvurabilir, avantajlar (kota yok, PERM yok, çift niyet, EB-1C, premium processing 15 iş günü / 2.965 $), L-1A ve L-1B farkı, 1 yıl çalışma şartı, yeni ofis L-1, süreler, L-2 eş çalışma izni
 - [Amerika'da şirket kurmak rehberi](https://boyerglobal.com/amerikada-sirket-kurmak.html): adımlar, LLC ve Corporation farkı, EIN, maliyet, şirket sahipliği ile vize ilişkisi
 - [Amerika yatırımcı vizesi karşılaştırması](https://boyerglobal.com/amerika-yatirimci-vizesi.html): E-2, EB-5 ve L-1 farkları, ne kadar yatırım gerektiği, şartlar, E-1 ticaret vizesi
 - [Amerika çalışma vizesi rehberi](https://boyerglobal.com/amerika-calisma-vizesi.html): H-1B, L-1, E-2, O-1, J-1; başvuru adımları; 2026 H-1B ağırlıklı seçim ve 100.000 $ ücret davası; eş çalışma izni
 - [Green card başvuru yolları](https://boyerglobal.com/amerika-green-card.html): aile, iş, EB-5 ve çeşitlilik vizesi; DV-2027/DV-2028 kayıt durumu (Aralık 2026 itibarıyla açılmadı); süreç; vatandaşlık
+- [Amerikan vatandaşlığı rehberi](https://boyerglobal.com/amerikan-vatandasligi.html): 5/3 yıl kuralı, fiziksel bulunma, 2025 vatandaşlık testi (128 soru, 20'den 12 doğru), N-400 ücreti (710 $ çevrimiçi / 760 $ kâğıt), süreç, Türk vatandaşları için çifte vatandaşlık
 - [E-2 ve EB-5 genel karşılaştırması](https://boyerglobal.com/#e2)
 - [Süreç](https://boyerglobal.com/#process): ilk iletişim, hizmet planlaması, idari destek
 - [İdari destek hizmetleri](https://boyerglobal.com/#support)

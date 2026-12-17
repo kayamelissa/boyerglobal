@@ -38,13 +38,18 @@ Boyer Global provides general information in Turkish on US visa processes and ad
 - [Green card başvuru yolları](https://boyerglobal.com/amerika-green-card.html): aile, iş, EB-5 ve çeşitlilik vizesi; DV-2027/DV-2028 kayıt durumu (Aralık 2026 itibarıyla açılmadı); süreç; vatandaşlık
 - [Amerikan vatandaşlığı rehberi](https://boyerglobal.com/amerikan-vatandasligi.html): 5/3 yıl kuralı, fiziksel bulunma, 2025 vatandaşlık testi (128 soru, 20'den 12 doğru), N-400 ücreti (710 $ çevrimiçi / 760 $ kâğıt), süreç, Türk vatandaşları için çifte vatandaşlık
 - [ABD vize türleri](https://boyerglobal.com/abd-vize-turleri.html): tüm ABD vize ve green card kategorileri amaca göre gruplanmış ana rehber
-- [ABD vize ücretleri 2026](https://boyerglobal.com/abd-vize-ucretleri-2026.html): MRV ücretleri (B1/B2 185 $, H/L/O 205 $, E 315 $, K 265 $), 250 $ vize bütünlük ücreti, SEVIS, göçmen vizesi ve USCIS ücretleri
+- [ABD vize ücretleri 2026](https://boyerglobal.com/abd-vize-ucretleri-2026.html): MRV ücretleri (B1/B2 185 $, H/L/O 205 $, E 315 $, K 265 $), 250 $ vize bütünlük ücreti (Aralık 2026 itibarıyla Türkiye'de henüz tahsil edilmiyor), SEVIS, göçmen vizesi ve USCIS ücretleri
 - [EB-2 NIW](https://boyerglobal.com/eb-2-niw.html): ulusal çıkar muafiyeti, Dhanasar testi, işverensiz green card, ücretler ve süreler
 - [EB-1C](https://boyerglobal.com/eb-1c-vizesi.html): çok uluslu şirket yöneticileri için PERM'siz green card, L-1A'dan geçiş
 - [PERM nedir](https://boyerglobal.com/perm-nedir.html): iş gücü sertifikası aşamaları, ilan kuralları, 2026 DOL işlem süreleri
 - [EB-3 vizesi](https://boyerglobal.com/eb-3-vizesi.html): nitelikli işçi, profesyonel ve diğer işçiler; Schedule A hemşireler; bekleme süresi
 - [J-1 vizesi](https://boyerglobal.com/j-1-vizesi.html): değişim programı kategorileri, 212(e) iki yıl kuralı, Türkiye'nin 2024'te Skills List'ten çıkarılması, waiver
 - [Green card çekilişi 2027–2028](https://boyerglobal.com/green-card-cekilisi.html): DV-2027 mahkeme süreci (14 Aralık 2026 kararı: kayıt 31 Aralık'a kadar açılmalı), DV-2028 durumu, şartlar, dolandırıcılık uyarısı
+- [Amerika vizesi nasıl alınır (B1/B2)](https://boyerglobal.com/amerika-vizesi-nasil-alinir.html): DS-160, 185 $ ücret, randevu, gerekli belgeler, mülakat kuralları (2 Eylül 2025 sonrası), 214(b) reddi; Türk vatandaşlarına 120 aya kadar çok girişli vize, ESTA yok
+- [Amerika vize randevusu](https://boyerglobal.com/amerika-vize-randevusu.html): Ankara ve İstanbul bekleme süreleri (24 Kasım 2026: B1/B2 Ankara <15 gün, İstanbul ~6 ay), ustraveldocs ile randevu, acil randevu şartları; 750 $ hızlı randevu Türkiye'de yok
+- [USCIS case status](https://boyerglobal.com/uscis-case-status.html): receipt number ile sorgulama, ön ekler (IOE, MSC, EAC, WAC, LIN, SRC), durum mesajlarının Türkçe anlamları, gecikmede e-Request
+- [O-1 vizesi](https://boyerglobal.com/o-1-vizesi.html): olağanüstü yetenek vizesi, O-1A 8 kriter (3'ü gerekli), danışma görüşü, işveren/ajan dilekçesi, ücretler, 3 yıllık ilk onay
+- [H-1B vizesi](https://boyerglobal.com/h-1b-vizesi.html): 85.000 kota, FY2027 ağırlıklı kura, 215 $ kayıt; 100.000 $ ücret Aralık 2026 itibarıyla mahkeme kararlarıyla tahsil edilmiyor, önerilen 103.265 $ ücret yürürlükte değil
 - [E-2 ve EB-5 genel karşılaştırması](https://boyerglobal.com/#e2)
 - [Süreç](https://boyerglobal.com/#process): ilk iletişim, hizmet planlaması, idari destek
 - [İdari destek hizmetleri](https://boyerglobal.com/#support)

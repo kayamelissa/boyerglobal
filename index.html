@@ -54,7 +54,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300&family=Archivo:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/site.css?v=1">
+<link rel="stylesheet" href="css/site.css?v=2">
 
 
 <!-- =====================================================================
@@ -656,6 +656,7 @@
       <p class="prose rv pending"><a href="amerika-green-card.html" data-en="Green card routes and DV lottery status (in Turkish) →">Green card başvuru yolları ve green card çekilişi durumu →</a></p>
       <p class="prose rv pending"><a href="amerikan-vatandasligi.html" data-en="US citizenship: requirements and the N-400 process (in Turkish) →">Amerikan vatandaşlığı: şartlar, 2025 testi ve N-400 süreci →</a></p>
       <p class="prose rv pending"><a href="abd-vize-turleri.html" data-en="All US visa types, grouped by purpose (in Turkish) →">Tüm ABD vize türleri: amaca göre rehber →</a></p>
+      <p class="prose rv pending"><a href="amerika-vizesi-nasil-alinir.html" data-en="How to get a US tourist visa and book an appointment (in Turkish) →">Amerika vizesi nasıl alınır ve vize randevusu →</a></p>
       <p class="prose rv pending"><a href="abd-vize-ucretleri-2026.html" data-en="US visa fees 2026 (in Turkish) →">ABD vize ücretleri 2026: güncel tablo →</a></p>
       <p class="prose rv pending"><a href="green-card-cekilisi.html" data-en="Green card lottery 2027–2028: latest status (in Turkish) →">Green card çekilişi 2027–2028: son durum →</a></p>
       <p class="prose rv pending"><a href="eb-2-niw.html" data-en="EB-2 NIW, EB-1C, EB-3 and PERM guides (in Turkish) →">EB-2 NIW, EB-1C, EB-3 ve PERM rehberleri →</a></p>
@@ -890,12 +891,13 @@
           <input type="hidden" name="_subject" value="Yeni bilgilendirme görüşmesi talebi (boyerglobal.com)">
           <label class="hp" aria-hidden="true">Web sitesi<input name="website" tabindex="-1" autocomplete="off"></label>
           <div class="f2">
-            <label><span data-en="Full name">Ad Soyad</span><input name="name" autocomplete="name" required aria-required="true"></label>
-            <label><span data-en="Phone (with country code)">Telefon (ülke kodu ile)</span><input name="phone" type="tel" inputmode="tel" placeholder="+90 5.. / +1 ..." autocomplete="tel"></label>
+            <label><span data-en="Full name *">Ad Soyad *</span><input name="name" autocomplete="name" required aria-required="true" aria-describedby="err-name"><small class="ferr" id="err-name" hidden></small></label>
+            <label><span data-en="Phone (with country code) *">Telefon (ülke kodu ile) *</span><input name="phone" type="tel" inputmode="tel" placeholder="+90 532 123 45 67" autocomplete="tel" required aria-required="true" aria-describedby="err-phone"><small class="ferr" id="err-phone" hidden></small></label>
           </div>
-          <label><span data-en="Email">E-posta</span><input name="email" type="email" autocomplete="email" required aria-required="true"></label>
-          <label><span data-en="Subject">Konu</span>
-            <select name="topic">
+          <label><span data-en="Email *">E-posta *</span><input name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="err-email"><small class="ferr" id="err-email" hidden></small></label>
+          <label><span data-en="Subject *">Konu *</span>
+            <select name="topic" required aria-required="true" aria-describedby="err-topic">
+              <option value="" selected disabled data-en="Select a subject">Konu seçin</option>
               <option data-en="E-2 / E-1 investor or trader visa">E-2 / E-1 yatırımcı veya tüccar vizesi</option>
               <option data-en="EB-5 investor category">EB-5 yatırımcı kategorisi</option>
               <option data-en="L-1 intracompany transfer">L-1 şirket içi transfer</option>
@@ -905,18 +907,19 @@
               <option data-en="Document, translation or apostille support">Belge, çeviri veya apostil desteği</option>
               <option data-en="Other">Diğer</option>
             </select>
+            <small class="ferr" id="err-topic" hidden></small>
           </label>
-          <label><span data-en="Briefly describe the matter">Konunuzu kısaca açıklayın</span><textarea name="msg" placeholder="Birkaç cümle yeterlidir." data-en-placeholder="A few sentences are enough."></textarea></label>
+          <label><span data-en="Briefly describe the matter *">Konunuzu kısaca açıklayın *</span><textarea name="msg" placeholder="Birkaç cümle yeterlidir." data-en-placeholder="A few sentences are enough." required aria-required="true" aria-describedby="err-msg"></textarea><small class="ferr" id="err-msg" hidden></small></label>
           <label class="consent">
             <input type="checkbox" name="yurtdisi" required aria-required="true">
-            <span data-en="I give my explicit consent to my details being transferred to the form service provider in the US so that my request can be delivered.">Talebimin iletilebilmesi için bilgilerimin ABD'deki form hizmet sağlayıcısına aktarılmasına açık rıza veriyorum.</span>
+            <span data-en="I give my explicit consent to my details being transferred to the form service provider in the US so that my request can be delivered. *">Talebimin iletilebilmesi için bilgilerimin ABD'deki form hizmet sağlayıcısına aktarılmasına açık rıza veriyorum. *</span>
           </label>
           <label class="consent">
             <input type="checkbox" name="ticari">
             <span data-en="I consent to receiving commercial electronic messages (campaigns and announcements). (optional)">Kampanya ve duyurular için ticari elektronik ileti almayı kabul ediyorum. (isteğe bağlı)</span>
           </label>
           <button class="btn btn--primary" type="submit" data-en="Request an Information Call">Bilgilendirme Görüşmesi Talep Et</button>
-          <p class="tiny" data-en="No legal opinion or official application assessment is provided through this form.">Bu form aracılığıyla hukuki görüş veya resmi başvuru değerlendirmesi sunulmaz.</p>
+          <p class="tiny" data-en="* Required fields. No legal opinion or official application assessment is provided through this form.">* ile işaretli alanlar zorunludur. Bu form aracılığıyla hukuki görüş veya resmi başvuru değerlendirmesi sunulmaz.</p>
           <div id="formOut" role="status" aria-live="polite" hidden></div>
         </form>
       </div>
@@ -958,6 +961,11 @@
           <li><a href="j-1-vizesi.html" data-en="J-1 visa and waiver">J-1 vizesi ve waiver</a></li>
           <li><a href="green-card-cekilisi.html" data-en="Green card lottery 2027">Green card çekilişi 2027</a></li>
           <li><a href="abd-vize-ucretleri-2026.html" data-en="US visa fees 2026">ABD vize ücretleri 2026</a></li>
+          <li><a href="amerika-vizesi-nasil-alinir.html" data-en="How to get a US visa (B1/B2)">Amerika vizesi nasıl alınır</a></li>
+          <li><a href="amerika-vize-randevusu.html" data-en="US visa appointment wait times">Amerika vize randevusu</a></li>
+          <li><a href="h-1b-vizesi.html" data-en="H-1B visa">H-1B vizesi</a></li>
+          <li><a href="o-1-vizesi.html" data-en="O-1 visa">O-1 vizesi</a></li>
+          <li><a href="uscis-case-status.html" data-en="USCIS case status">USCIS case status</a></li>
           <li><a href="abd-vize-turleri.html" data-en="All US visa types">ABD vize türleri (tümü)</a></li>
         </ul>
       </nav>
@@ -1004,6 +1012,6 @@
 <script src="js/consent.js?v=1"></script>
 <script src="js/content.js?v=1"></script>
 <!-- ===== DAVRANIŞLAR (js/main.js) ===== -->
-<script src="js/main.js?v=2"></script>
+<script src="js/main.js?v=3"></script>
 </body>
 </html>

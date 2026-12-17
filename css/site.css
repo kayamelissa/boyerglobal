@@ -398,6 +398,11 @@ input,select,textarea{
 textarea{min-height:96px;resize:vertical}
 .consent{display:flex;gap:11px;align-items:flex-start;font-size:.76rem;color:var(--fg-2);text-transform:none;letter-spacing:0;font-weight:400}
 .consent input{width:auto;flex:none;margin-top:3px}
+.ferr{display:block;font:500 .78rem/1.4 var(--body);letter-spacing:0;text-transform:none;color:#d64545}
+.ferr[hidden]{display:none}
+.form [aria-invalid="true"]{border-color:#d64545;box-shadow:0 0 0 3px rgba(214,69,69,.14)}
+.consent input[aria-invalid="true"]{outline:2px solid #d64545;outline-offset:2px}
+select:invalid{color:var(--fg-2)}
 .sent{border-left:2px solid var(--ok);padding:14px 16px;background:color-mix(in srgb,var(--ok) 8%,transparent);font-size:.9rem}
 
 /* ---- footer ---- */

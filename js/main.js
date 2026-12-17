@@ -270,22 +270,102 @@
     }
     function T(tr, en) { return I18N.lang === 'tr' ? tr : en; }
 
-    f.addEventListener('input', function (e) {
-      if (e.target.getAttribute('aria-invalid') === 'true') e.target.removeAttribute('aria-invalid');
+    /* ---- Alan doğrulama: tüm alanlar zorunlu, telefon ülke kodu ile ---- */
+    function digitsOf(v) { return v.replace(/\D/g, ''); }
+    /* Yazılan numarayı +ÜLKE... biçimine çevirir; 00 ile başlayanı + kabul eder. */
+    function normPhone(v) {
+      v = v.trim().replace(/[\s().\-\/]/g, '');
+      if (/^00\d/.test(v)) v = '+' + v.slice(2);
+      return v;
+    }
+    /* Hata metni döner; numara geçerliyse '' döner. */
+    function phoneError(raw) {
+      var v = normPhone(raw);
+      if (!v) return T('Telefon numarası zorunludur.', 'Phone number is required.');
+      if (!/^\+?\d+$/.test(v)) return T('Telefon numarasında yalnızca rakam ve + kullanın.', 'Use only digits and + in the phone number.');
+      if (v.charAt(0) !== '+') {
+        if (/^0?5\d{9}$/.test(v)) return T('Lütfen ülke kodunu ekleyin: Türkiye için +90 ile başlayın (ör. +90 532 123 45 67).', 'Please add the country code: for Turkey start with +90 (e.g. +90 532 123 45 67).');
+        return T('Lütfen numarayı ülke kodu ile, + işaretiyle başlayarak yazın (ör. +90 532 123 45 67 veya +1 904 236 5317).', 'Please write the number with its country code, starting with + (e.g. +90 532 123 45 67 or +1 904 236 5317).');
+      }
+      var d = digitsOf(v);
+      if (d.indexOf('90') === 0) {
+        var n = d.slice(2);
+        if (n.charAt(0) === '0') return T('+90\'dan sonra başta 0 olmadan yazın (ör. +90 532 123 45 67).', 'After +90, drop the leading 0 (e.g. +90 532 123 45 67).');
+        if (n.length !== 10) return T('Türkiye numarası +90\'dan sonra 10 haneli olmalı; şu an ' + n.length + ' hane girdiniz.', 'A Turkish number needs 10 digits after +90; you entered ' + n.length + '.');
+        if (!/^[2-5]/.test(n)) return T('Türkiye numarası 5 (cep) veya 2, 3, 4 (sabit hat) ile başlamalı.', 'A Turkish number should start with 5 (mobile) or 2, 3, 4 (landline).');
+        return '';
+      }
+      if (d.charAt(0) === '1') {
+        var u = d.slice(1);
+        if (u.length !== 10) return T('ABD/Kanada numarası +1\'den sonra 10 haneli olmalı (alan kodu + numara); şu an ' + u.length + ' hane girdiniz.', 'A US/Canada number needs 10 digits after +1 (area code + number); you entered ' + u.length + '.');
+        if (!/^[2-9]\d{2}[2-9]/.test(u)) return T('Geçerli bir ABD alan kodu yazın (ör. +1 904 236 5317).', 'Enter a valid US area code (e.g. +1 904 236 5317).');
+        return '';
+      }
+      if (d.indexOf('994') === 0) {
+        if (d.slice(3).length !== 9) return T('Azerbaycan numarası +994\'ten sonra 9 haneli olmalı.', 'An Azerbaijan number needs 9 digits after +994.');
+        return '';
+      }
+      if (d.length < 8 || d.length > 15) return T('Numara ülke kodu dahil 8–15 hane olmalı. Lütfen kontrol edin.', 'The number should be 8–15 digits including the country code. Please check it.');
+      return '';
+    }
+    function fieldError(el) {
+      var v = (el.value || '').trim();
+      switch (el.name) {
+        case 'name':
+          if (!v) return T('Ad soyad zorunludur.', 'Full name is required.');
+          if (v.split(/\s+/).length < 2 || v.replace(/[^A-Za-zÇĞİÖŞÜçğıöşüƏəÂâÎîÛû]/g, '').length < 4) return T('Lütfen adınızı ve soyadınızı birlikte yazın.', 'Please enter your first and last name.');
+          return '';
+        case 'phone': return phoneError(el.value || '');
+        case 'email':
+          if (!v) return T('E-posta zorunludur.', 'Email is required.');
+          if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v)) return T('Geçerli bir e-posta adresi yazın (ör. ad@ornek.com).', 'Enter a valid email address (e.g. name@example.com).');
+          return '';
+        case 'topic': return v ? '' : T('Lütfen bir konu seçin.', 'Please select a subject.');
+        case 'msg':
+          if (!v) return T('Lütfen konunuzu kısaca yazın.', 'Please describe your matter briefly.');
+          if (v.length < 10) return T('Biraz daha ayrıntı yazın (en az 10 karakter).', 'Please add a little more detail (at least 10 characters).');
+          return '';
+      }
+      return '';
+    }
+    function showErr(el, msg) {
+      var box = document.getElementById('err-' + el.name);
+      if (msg) { el.setAttribute('aria-invalid', 'true'); } else { el.removeAttribute('aria-invalid'); }
+      if (box) { box.textContent = msg; box.hidden = !msg; }
+      return !msg;
+    }
+    var FIELDS = ['name', 'phone', 'email', 'topic', 'msg'];
+    FIELDS.forEach(function (k) {
+      var el = f.elements[k];
+      if (!el) return;
+      /* Ayrılınca kontrol et; hata görünüyorsa yazarken anında güncelle */
+      el.addEventListener('blur', function (ev) {
+        /* Gönder'e basılırken hata metni butonu kaydırıp tıklamayı boşa düşürmesin: o durumda kontrolü submit yapar */
+        if (ev.relatedTarget && ev.relatedTarget.type === 'submit') return;
+        if (el.value.trim() || el.getAttribute('aria-invalid')) showErr(el, fieldError(el));
+      });
+      el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', function () {
+        if (el.getAttribute('aria-invalid') === 'true') showErr(el, fieldError(el));
+      });
+    });
+    var ph = f.elements.phone;
+    if (ph) ph.addEventListener('blur', function (ev) { if (ev.relatedTarget && ev.relatedTarget.type === 'submit') return; if (ph.value.trim() && !phoneError(ph.value)) ph.value = normPhone(ph.value); });
+    f.addEventListener('change', function (e) {
+      if (e.target.name === 'yurtdisi' && e.target.checked) { e.target.removeAttribute('aria-invalid'); out.hidden = true; }
     });
 
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var name = f.elements.name, email = f.elements.email;
       var bad = [];
-      if (!name.value.trim()) bad.push(name);
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) bad.push(email);
-      bad.forEach(function (i) { i.setAttribute('aria-invalid', 'true'); });
+      FIELDS.forEach(function (k) { var el = f.elements[k]; if (el && !showErr(el, fieldError(el))) bad.push(el); });
       if (bad.length) {
         bad[0].focus();
-        say(T('Lütfen adınızı ve geçerli bir e-posta adresi yazın.', 'Please enter your name and a valid email address.'), true);
+        say(T('Lütfen işaretli ' + (bad.length > 1 ? bad.length + ' alanı' : 'alanı') + ' düzeltin; tüm alanlar zorunludur.',
+              'Please fix the highlighted field' + (bad.length > 1 ? 's' : '') + '; all fields are required.'), true);
         return;
       }
+      f.elements.phone.value = normPhone(f.elements.phone.value);
       var yd = f.elements.yurtdisi;
       if (yd && !yd.checked) {
         yd.setAttribute('aria-invalid', 'true');
@@ -313,10 +393,10 @@
         payload.set('_replyto', email.value.trim());
         payload.set('Ad', ad);
         payload.set('Soyad', soyad || '-');
-        payload.set('Telefon', f.elements.phone.value.trim() || '-');
+        payload.set('Telefon', f.elements.phone.value.trim());
         payload.set('E-posta', email.value.trim());
-        payload.set('Konu', konu || '-');
-        payload.set('Mesaj', f.elements.msg.value.trim() || '-');
+        payload.set('Konu', konu);
+        payload.set('Mesaj', f.elements.msg.value.trim());
         payload.set('Yurt dışı aktarım açık rızası', 'Evet');
         payload.set('Ticari ileti izni', f.elements.ticari && f.elements.ticari.checked ? 'Evet' : 'Hayır');
         fetch(CFG.formEndpoint, { method: 'POST', body: payload.toString(), headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' } })

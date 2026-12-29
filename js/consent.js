@@ -1,10 +1,11 @@
 /* =====================================================================
    BOYER GLOBAL — consent.js
    ---------------------------------------------------------------------
-   Çerez onayı + Google Ads dönüşüm takibi.
-   - Ziyaretçi "Kabul et" demeden Google'a hiçbir istek gönderilmez.
-   - Kabul edilirse Google Ads etiketi yüklenir ve şu tıklamalar /
-     gönderimler dönüşüm olarak sayılır:
+   Çerez onayı + Google Ads dönüşüm takibi (Google Consent Mode v2).
+   - Etiket her ziyarette varsayılan olarak "reddedildi" durumunda
+     yüklenir: çerez yazılmaz, yalnızca çerezsiz sinyal gönderilir.
+   - "Kabul et" seçilirse izinler "verildi" olarak güncellenir ve
+     çerezler kullanılır. Şu tıklamalar / gönderimler dönüşüm sayılır:
        form     : iletişim formu başarıyla gönderildiğinde (main.js çağırır)
        telefon  : tel: bağlantılarına tıklama
        whatsapp : wa.me / WhatsApp bağlantılarına tıklama
@@ -37,7 +38,9 @@
   function loadAds() {
     if (loaded) return;
     loaded = true;
-    gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'denied' });
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+    gtag('set', 'ads_data_redaction', true);
+    gtag('set', 'url_passthrough', true);
     gtag('js', new Date());
     gtag('config', ADS_ID);
     var s = document.createElement('script');
@@ -45,8 +48,10 @@
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ADS_ID;
     document.head.appendChild(s);
   }
+  function grant() { gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' }); }
+  function deny() { gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }); }
 
-  /* Dönüşüm bildir: onay yoksa hiçbir şey yapmaz. */
+  /* Dönüşüm bildir: onay yoksa çerezsiz sinyal olarak gider. */
   window.bgTrack = function (type) {
     if (!loaded || !LABELS[type]) return;
     gtag('event', 'conversion', { send_to: LABELS[type] });
@@ -90,8 +95,8 @@
     b.addEventListener('click', function (e) {
       var c = e.target.getAttribute && e.target.getAttribute('data-c');
       if (!c) return;
-      if (c === 'yes') { store('granted'); loadAds(); }
-      else { store('denied'); if (loaded) gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }); }
+      if (c === 'yes') { store('granted'); grant(); }
+      else { store('denied'); deny(); }
       closeBanner();
     });
     document.body.appendChild(b);
@@ -99,8 +104,9 @@
 
   window.bgConsentOpen = function () { closeBanner(); openBanner(); };
 
+  loadAds();
   var saved = store();
-  if (saved === 'granted') loadAds();
+  if (saved === 'granted') grant();
   else if (saved !== 'denied') {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', openBanner);
     else openBanner();
